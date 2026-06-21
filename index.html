@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relive GPX Extractor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 22H22L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">Relive GPX</span>
+      </div>
+      <p>Récupérez facilement vos tracés GPX depuis les activités Relive</p>
+    </header>
+
+    <main class="card">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="tab-html">Coller le Code HTML</button>
+        <button class="tab-btn" data-tab="tab-bookmarklet">Bookmarklet (Un Clic)</button>
+      </div>
+
+      <!-- Tab 1: Paste Source Code -->
+      <div id="tab-html" class="tab-content active">
+        <div class="form-group">
+          <label for="html-input">Code Source de la page Relive</label>
+          <textarea id="html-input" placeholder="1. Ouvrez l'activité Relive dans votre navigateur.
+2. Affichez le code source (Ctrl+U ou Clic Droit -> Afficher le code source).
+3. Copiez tout le code (Ctrl+A puis Ctrl+C) et collez-le ici..."></textarea>
+        </div>
+        <button id="parse-btn" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Générer et Télécharger le GPX
+        </button>
+      </div>
+
+      <!-- Tab 2: Bookmarklet Setup -->
+      <div id="tab-bookmarklet" class="tab-content">
+        <div class="bookmarklet-section">
+          <h3>Téléchargement Direct en Un Clic</h3>
+          <p style="margin: 0.5rem 0 1.5rem; font-size: 0.92rem; color: var(--text-secondary);">
+            Ajoutez ce bouton à vos favoris. Lorsque vous visitez une page d'activité Relive, cliquez simplement sur le favori pour lancer instantanément le téléchargement.
+          </p>
+
+          <div class="bookmarklet-box">
+            <a id="bookmarklet-link" class="bookmarklet-link" href="#" title="Glissez-moi dans vos favoris">Télécharger GPX</a>
+          </div>
+
+          <div class="instructions">
+            <h4>Comment l'installer :</h4>
+            <ol>
+              <li><strong>Sur Ordinateur :</strong> Glissez-déposez le bouton ci-dessus directement dans la barre des favoris de votre navigateur (Chrome, Firefox, Safari, Edge).</li>
+              <li><strong>Sur Mobile (Safari/iOS ou Chrome) :</strong>
+                <ul>
+                  <li>Ajoutez n'importe quelle page aux favoris.</li>
+                  <li>Modifiez le favori, nommez-le <strong>"Télécharger GPX"</strong>, et collez le code d'installation (obtenu en faisant un clic droit sur le bouton -> Copier l'adresse du lien) à la place de l'URL.</li>
+                </ul>
+              </li>
+              <li><strong>Utilisation :</strong> Ouvrez la page d'activité Relive sur votre navigateur mobile/desktop, puis cliquez sur votre favori <strong>"Télécharger GPX"</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div id="status-box" class="status-box"></div>
+    </main>
+
+    <footer>
+      Créé par <a href="https://github.com/tomaximum" target="_blank">tomaximum</a>. Hébergé sur <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
