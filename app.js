@@ -37,7 +37,7 @@ function setupParser() {
         downloadGPX(result.title, result.coords);
         showStatus(`Succès ! Tracé GPX généré avec ${result.coords.length} points. Téléchargement démarré.`, 'success');
       } else {
-        showStatus('Aucun tracé GPS n\'a été trouvé dans le code fourni. Assurez-vous d\'être connecté sur Relive pour charger la carte avant de copier le code source.', 'error');
+        showStatus('Aucun tracé GPS n\'a été trouvé dans le code fourni. Assurez-vous d\'être connecté pour charger la carte avant de copier le code source.', 'error');
       }
     } catch (e) {
       console.error(e);
@@ -58,10 +58,10 @@ function showStatus(msg, type) {
  */
 function extractGPXFromHTML(html) {
   // Try to find the activity title from metadata
-  let title = "Activite_Relive";
+  let title = "Activite_GPX";
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   if (titleMatch && titleMatch[1]) {
-    title = titleMatch[1].replace(/\s*\|\s*Relive/i, '').trim().replace(/[^a-zA-Z0-9À-ÿ\s_-]/g, '').replace(/\s+/g, '_');
+    title = titleMatch[1].replace(/\s*\|\s*[^|]+$/i, '').trim().replace(/[^a-zA-Z0-9À-ÿ\s_-]/g, '').replace(/\s+/g, '_');
   }
 
   // 1. Check for arrays of [lat, lng]
@@ -135,7 +135,7 @@ function extractGPXFromHTML(html) {
  */
 function downloadGPX(filename, coords) {
   let gpx = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="Relive GPX Extractor" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<gpx version="1.1" creator="GPX Extractor" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
     <name>${filename}</name>
   </metadata>
@@ -173,10 +173,10 @@ function generateBookmarklet() {
   // The code that will execute when the bookmark is clicked on relive.com
   const code = `(function() {
     var html = document.documentElement.outerHTML;
-    var title = "Activite_Relive";
+    var title = "Activite_GPX";
     var titleMatch = html.match(/<title>([^<]+)<\\/title>/i);
     if (titleMatch && titleMatch[1]) {
-      title = titleMatch[1].replace(/\\s*\\|\\s*Relive/i, "").trim().replace(/[^a-zA-Z0-9À-ÿ\\s_-]/g, "").replace(/\\s+/g, "_");
+      title = titleMatch[1].replace(/\\s*\\|\\s*[^|]+$/i, "").trim().replace(/[^a-zA-Z0-9À-ÿ\\s_-]/g, "").replace(/\\s+/g, "_");
     }
     
     var coordRegex = /\\[\\s*(-?\\d+\\.\\d{3,8})\\s*,\\s*(-?\\d+\\.\\d{3,8})\\s*\\]/g;
@@ -222,7 +222,7 @@ function generateBookmarklet() {
     tracks.sort(function(a, b) { return b.length - a.length; });
     var coords = tracks[0];
     
-    var gpx = '<?xml version="1.0" encoding="UTF-8"?>\\n<gpx version="1.1" creator="Relive GPX Extractor" xmlns="http://www.topografix.com/GPX/1/1">\\n  <trk>\\n    <name>' + title + '</name>\\n    <trkseg>\\n';
+    var gpx = '<?xml version="1.0" encoding="UTF-8"?>\\n<gpx version="1.1" creator="GPX Extractor" xmlns="http://www.topografix.com/GPX/1/1">\\n  <trk>\\n    <name>' + title + '</name>\\n    <trkseg>\\n';
     coords.forEach(function(pt) {
       gpx += '      <trkpt lat="' + pt.lat.toFixed(6) + '" lon="' + pt.lng.toFixed(6) + '"></trkpt>\\n';
     });
