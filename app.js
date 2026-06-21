@@ -30,6 +30,11 @@ function setupParser() {
       return;
     }
 
+    if (rawHtml.startsWith('http://') || rawHtml.startsWith('https://')) {
+      showStatus('Erreur : Vous avez collé le lien (URL) de la page. Pour que l\'extraction fonctionne, vous devez coller le CODE SOURCE HTML de la page (ouvrez la page, faites Clic Droit -> "Afficher le code source de la page", copiez tout le texte et collez-le ici).', 'error');
+      return;
+    }
+
     try {
       showStatus('Analyse en cours...', 'success');
       const result = extractGPXFromHTML(rawHtml);
